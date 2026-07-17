@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h3 class="fw-bold mb-0"><i class="bi bi-megaphone text-primary me-2"></i>Notices</h3>
+        <p class="text-muted">{{ notices.paginator.count }} notices</p>
+    </div>
+    <a href="{% url 'notices:notice_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Post Notice</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-10"><input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search notices..."></div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100"><i class="bi bi-search me-2"></i>Search</button></div>
+</form>
+
+<div class="row g-3">
+    {% for n in notices %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 {% if n.is_important %}border-danger{% endif %}">
+            <div class="d-flex justify-content-between">
+                <h6 class="fw-bold mb-1">{{ n.title }}</h6>
+                {% if n.is_important %}<span class="badge bg-danger">Important</span>{% endif %}
+            </div>
+            <p class="text-muted small">{{ n.content|truncatewords:25 }}</p>
+            <div class="small text-muted mb-2">
+                <i class="bi bi-people me-1"></i>{{ n.get_audience_display }} &nbsp;
+                <i class="bi bi-clock me-1"></i>{{ n.created_at|date:"M d, Y" }}
+            </div>
+            <div class="mt-auto d-flex gap-2">
+                <a href="{% url 'notices:notice_detail' n.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                <a href="{% url 'notices:notice_update' n.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'notices:notice_delete' n.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-muted py-4">No notices.</div>
+    {% endfor %}
+</div>
+
+{% if notices.paginator.num_pages > 1 %}
+<div class="d-flex justify-content-center mt-3">{% include "partials/pagination.html" with page_obj=notices %}</div>
+{% endif %}
+{% endblock %}

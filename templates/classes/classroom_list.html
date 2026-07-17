@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h3 class="fw-bold mb-0"><i class="bi bi-easel text-primary me-2"></i>Classes</h3>
+        <p class="text-muted">{{ classrooms.count }} classrooms</p>
+    </div>
+    <a href="{% url 'classes:classroom_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Create Class</a>
+</div>
+
+<div class="row g-3">
+    {% for c in classrooms %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100">
+            <div class="d-flex justify-content-between">
+                <h5 class="fw-bold mb-1">{{ c.name }} - {{ c.section }}</h5>
+            </div>
+            <p class="text-muted small mb-2">{{ c.department.name|default:"-" }} | {{ c.academic_year }}</p>
+            <div class="small text-muted mb-2">
+                <i class="bi bi-people me-1"></i>{{ c.student_count }} students &nbsp;
+                <i class="bi bi-door me-1"></i>{{ c.room_number|default:"-" }}
+            </div>
+            <div class="mt-auto d-flex gap-2">
+                <a href="{% url 'classes:classroom_detail' c.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                <a href="{% url 'classes:classroom_update' c.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'classes:classroom_delete' c.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-muted py-4">No classes found.</div>
+    {% endfor %}
+</div>
+{% endblock %}

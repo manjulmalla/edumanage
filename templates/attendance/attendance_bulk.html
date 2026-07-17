@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold"><i class="bi bi-people-fill text-primary me-2"></i>Bulk Attendance</h3>
+    <p class="text-muted">Mark all department students present for a course on a date.</p>
+</div>
+<div class="card p-4 col-lg-8">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Mark All Present</button>
+            <a href="{% url 'attendance:attendance_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h3 class="fw-bold mb-0">{{ teacher.full_name }}</h3>
+        <p class="text-muted">{{ teacher.teacher_id }} | {{ teacher.department.name }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'teachers:teacher_update' teacher.pk %}" class="btn btn-outline-primary"><i class="bi bi-pencil me-2"></i>Edit</a>
+        <a href="{% url 'teachers:teacher_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Back</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card p-4 text-center">
+            {% if teacher.user.photo %}<img src="{{ teacher.user.photo.url }}" class="rounded-circle avatar-md mb-3">{% endif %}
+            <h5 class="fw-bold">{{ teacher.full_name }}</h5>
+            <span class="badge bg-primary">{{ teacher.get_gender_display }}</span>
+            <div class="mt-3 text-start small">
+                <div><i class="bi bi-mortarboard me-2 text-primary"></i>{{ teacher.qualification|default:"-" }}</div>
+                <div><i class="bi bi-briefcase me-2 text-primary"></i>{{ teacher.experience_years }} years</div>
+                <div><i class="bi bi-cash me-2 text-primary"></i>Salary: {{ teacher.salary }}</div>
+                <div><i class="bi bi-telephone me-2 text-primary"></i>{{ teacher.user.phone|default:"-" }}</div>
+                <div><i class="bi bi-envelope me-2 text-primary"></i>{{ teacher.user.email }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h6 class="fw-bold">Assigned Courses ({{ courses.count }})</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Code</th><th>Title</th><th>Credits</th><th>Semester</th></tr></thead>
+                <tbody>
+                    {% for c in courses %}
+                    <tr><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.credit_hours }}</td><td>{{ c.semester }}</td></tr>
+                    {% empty %}<tr><td colspan="4" class="text-muted">No courses assigned.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

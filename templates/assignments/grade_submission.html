@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold"><i class="bi bi-check2 text-primary me-2"></i>Grade: {{ submission.student.full_name }}</h3>
+</div>
+<div class="card p-4 col-lg-8">
+    <p class="text-muted">Assignment: {{ submission.assignment.title }}</p>
+    {% if submission.file %}<a href="{{ submission.file.url }}" class="btn btn-sm btn-outline-secondary mb-3"><i class="bi bi-paperclip me-2"></i>View Submission</a>{% endif %}
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Save Grade</button>
+            <a href="{% url 'assignments:assignment_detail' submission.assignment.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

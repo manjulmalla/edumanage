@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card p-4 col-lg-6 mx-auto">
+    <h5 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Delete Notice</h5>
+    <p>Are you sure you want to delete <strong>{{ notice.title }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a href="{% url 'notices:notice_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

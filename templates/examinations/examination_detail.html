@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h3 class="fw-bold mb-0">{{ exam.title }}</h3>
+        <p class="text-muted">{{ exam.get_exam_type_display }} | {{ exam.course.code }} | {{ exam.date }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'examinations:exam_schedule_create' exam.pk %}" class="btn btn-outline-primary"><i class="bi bi-plus-lg me-2"></i>Schedule</a>
+        <a href="{% url 'examinations:examination_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Back</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <h6 class="fw-bold">Schedule</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Course</th><th>Date</th><th>Hall</th></tr></thead>
+                <tbody>
+                    {% for s in schedules %}<tr><td>{{ s.course.code }}</td><td>{{ s.date }}</td><td>{{ s.hall|default:"-" }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">No schedule.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <h6 class="fw-bold">Results</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Student</th><th>Marks</th><th>Remarks</th></tr></thead>
+                <tbody>
+                    {% for r in results %}<tr><td>{{ r.student.full_name }}</td><td>{{ r.obtained_marks }}</td><td>{{ r.remarks|default:"-" }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">No results.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

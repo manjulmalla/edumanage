@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold mb-0">{{ notice.title }}</h3>
+    <div class="d-flex gap-2">
+        <a href="{% url 'notices:notice_update' notice.pk %}" class="btn btn-outline-primary"><i class="bi bi-pencil me-2"></i>Edit</a>
+        <a href="{% url 'notices:notice_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Back</a>
+    </div>
+</div>
+<div class="card p-4">
+    <div class="text-muted small mb-3">
+        <span class="badge bg-light text-dark">{{ notice.get_audience_display }}</span>
+        Posted by {{ notice.posted_by|default:"Admin" }} on {{ notice.created_at|date:"M d, Y" }}
+    </div>
+    <p>{{ notice.content }}</p>
+    {% if notice.attachment %}<a href="{{ notice.attachment.url }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-paperclip me-2"></i>Download Attachment</a>{% endif %}
+</div>
+{% endblock %}

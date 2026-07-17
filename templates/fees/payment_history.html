@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h3 class="fw-bold"><i class="bi bi-clock-history text-primary me-2"></i>Payment History</h3>
+    <a href="{% url 'reports:fee_pdf' %}" class="btn btn-outline-primary"><i class="bi bi-download me-2"></i>Export PDF</a>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Invoice</th><th>Student</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for p in payments %}<tr><td>{{ p.invoice_id }}</td><td>{{ p.invoice.student.full_name }}</td><td>{{ p.amount }}</td><td>{{ p.get_method_display }}</td><td>{{ p.paid_on }}</td></tr>{% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No payments.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

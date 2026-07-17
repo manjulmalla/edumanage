@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h3 class="fw-bold mb-0"><i class="bi bi-person-badge text-primary me-2"></i>Teachers</h3>
+        <p class="text-muted">{{ teachers.paginator.count }} teachers</p>
+    </div>
+    <a href="{% url 'teachers:teacher_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Add Teacher</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-10">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name, ID, department...">
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-outline-primary w-100"><i class="bi bi-search me-2"></i>Search</button>
+    </div>
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Qualification</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.teacher_id }}</td>
+                    <td>
+                        {% if teacher.user.photo %}<img src="{{ teacher.user.photo.url }}" class="avatar-sm rounded-circle me-2">{% endif %}
+                        {{ teacher.full_name }}
+                    </td>
+                    <td>{{ teacher.department.name|default:"-" }}</td>
+                    <td>{{ teacher.qualification|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'teachers:teacher_detail' teacher.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                        <a href="{% url 'teachers:teacher_update' teacher.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                        <a href="{% url 'teachers:teacher_delete' teacher.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">No teachers found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if teachers.paginator.num_pages > 1 %}
+    <div class="card-body d-flex justify-content-center">{% include "partials/pagination.html" with page_obj=teachers %}</div>
+    {% endif %}
+</div>
+{% endblock %}
